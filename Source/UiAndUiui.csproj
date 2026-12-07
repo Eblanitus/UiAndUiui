@@ -1,0 +1,55 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>
+    <GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
+    <AssemblyName>UiAndUiui</AssemblyName>
+    <RootNamespace>UiAndUiui</RootNamespace>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <OutputPath>..\Assemblies\</OutputPath>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <RimWorldDir Condition="'$(RimWorldDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\RimWorld</RimWorldDir>
+    <HarmonyDll Condition="'$(HarmonyDll)' == '' And Exists('$(RimWorldDir)\Mods\HarmonyMod\1.7\Assemblies\0Harmony.dll')">$(RimWorldDir)\Mods\HarmonyMod\1.7\Assemblies\0Harmony.dll</HarmonyDll>
+    <HarmonyDll Condition="'$(HarmonyDll)' == '' And Exists('$(RimWorldDir)\Mods\Harmony\1.7\Assemblies\0Harmony.dll')">$(RimWorldDir)\Mods\Harmony\1.7\Assemblies\0Harmony.dll</HarmonyDll>
+    <HarmonyDll Condition="'$(HarmonyDll)' == '' And Exists('C:\Program Files (x86)\Steam\steamapps\workshop\content\294100\2009463077\1.7\Assemblies\0Harmony.dll')">C:\Program Files (x86)\Steam\steamapps\workshop\content\294100\2009463077\1.7\Assemblies\0Harmony.dll</HarmonyDll>
+    <HarmonyDll Condition="'$(HarmonyDll)' == ''">$(RimWorldDir)\Mods\HarmonyMod\1.7\Assemblies\0Harmony.dll</HarmonyDll>
+    <DeployModDir Condition="'$(DeployModDir)' == ''">$(RimWorldDir)\Mods\UiAndUiui</DeployModDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="$(RimWorldDir)\System.*.dll">
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="$(RimWorldDir)\mscorlib.dll">
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="$(RimWorldDir)\netstandard.dll">
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="$(RimWorldDir)\Microsoft.CSharp.dll">
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="$(RimWorldDir)\Assembly-CSharp.dll">
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="$(RimWorldDir)\UnityStubs.dll">
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="$(RimWorldDir)\Waylith.UnityCompat.dll">
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="$(HarmonyDll)">
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <Target Name="DeployToRimWorldMods" AfterTargets="Build" Condition="Exists('$(RimWorldDir)\Mods')">
+    <MakeDir Directories="$(DeployModDir)\About;$(DeployModDir)\Assemblies" />
+    <Copy SourceFiles="..\About\About.xml" DestinationFolder="$(DeployModDir)\About" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="$(OutputPath)$(AssemblyName).dll" DestinationFolder="$(DeployModDir)\Assemblies" SkipUnchangedFiles="true" />
+  </Target>
+</Project>
